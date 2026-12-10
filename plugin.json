@@ -1,0 +1,15 @@
+{
+  "name": "skill-groups",
+  "displayName": "技能组 (Skill Groups)",
+  "version": "1.0.0",
+  "description": "按会话、工作区或全局一键启停 Antigravity Skill 分组，支持顶部工具栏快捷面板、同包聚合与 Hydrogen AI 智能分组，有效节省上下文 Token 预算。",
+  "author": "LanFeng97",
+  "homepage": "https://github.com/LanFeng97/Antigravity-SkillGroup",
+  "repository": "https://github.com/LanFeng97/Antigravity-SkillGroup",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开技能组面板按当前会话启停技能",
+    "查看当前会话已加载的技能组与节省的 Token",
+    "使用智能分组自动整理未归组的技能"
+  ]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>技能组 (Skill Groups)</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/ui.css" />
+</head>
+<body data-view-mode="__SG_VIEW_MODE__">
+  <div id="sg-root" class="sg-shell">
+    <!-- 顶部栏 -->
+    <header class="sg-header">
+      <div class="sg-brand">
+        <img class="sg-logo" src="/assets/logo.svg" alt="" onerror="this.style.display='none'" />
+        <div class="sg-brand-text">
+          <div class="sg-title-row">
+            <span class="sg-title">技能组</span>
+            <span id="sg-summary-pill" class="sg-pill">加载中…</span>
+          </div>
+          <div id="sg-scope-sub" class="sg-sub">正在识别当前会话与工作区…</div>
+        </div>
+      </div>
+      <div class="sg-header-actions">
+        <div class="sg-tabs" role="tablist">
+          <button id="sg-tab-quick" class="sg-tab-btn" type="button" role="tab">快捷选组</button>
+          <button id="sg-tab-manage" class="sg-tab-btn" type="button" role="tab">分组管理</button>
+        </div>
+        <button id="sg-refresh-btn" class="sg-btn sg-btn-ghost" type="button" title="重新扫描并刷新">刷新</button>
+      </div>
+    </header>
+
+    <!-- 作用域选择器与状态提示 -->
+    <section class="sg-scope-bar">
+      <label class="sg-scope-label" for="sg-scope-select">作用域</label>
+      <select id="sg-scope-select" class="sg-select"></select>
+      <button id="sg-save-ws-default" class="sg-btn sg-btn-ghost" type="button" title="将当前勾选存为本工作区/全局默认">设为默认</button>
+    </section>
+
+    <div id="sg-shadow-banner" class="sg-banner sg-banner-warn" hidden>
+      <span id="sg-shadow-text"></span>
+      <button id="sg-unhide-global-btn" class="sg-btn sg-btn-sm" type="button">在全局中放行</button>
+    </div>
+
+    <div id="sg-toast" class="sg-banner sg-banner-info" hidden></div>
+
+    <!-- 视图 1：快捷选组（右侧辅助栏默认） -->
+    <main id="sg-quick-view" class="sg-view">
+      <div id="sg-quick-list" class="sg-quick-list"></div>
+      <footer class="sg-footer">
+        <div class="sg-footer-left">
+          <span id="sg-sync-badge" class="sg-sync-dot">检查中</span>
+          <span id="sg-token-hint" class="sg-muted"></span>
+        </div>
+        <div class="sg-footer-actions">
+          <button id="sg-btn-all-on" class="sg-btn sg-btn-ghost sg-btn-sm" type="button">全选</button>
+          <button id="sg-btn-reset-defaults" class="sg-btn sg-btn-ghost sg-btn-sm" type="button">恢复默认</button>
+          <button id="sg-btn-rescan-quick" class="sg-btn sg-btn-ghost sg-btn-sm" type="button">扫描收编</button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- 视图 2：完整分组管理（左侧栏默认 /manage） -->
+    <main id="sg-manage-view" class="sg-view" hidden>
+      <div class="sg-manage-toolbar">
+        <div class="sg-create-box">
+          <input id="sg-new-group-input" class="sg-input" type="text" maxlength="60" placeholder="新建组名（如：前端、UE、Godot）" />
+          <button id="sg-create-group-btn" class="sg-btn sg-btn-primary" type="button">+ 新建组</button>
+        </div>
+        <div class="sg-auto-actions">
+          <button id="sg-smart-group-btn" class="sg-btn sg-btn-primary" type="button" title="优先聚拢同包/同库 skill，其余调用 Hydrogen 模型按功能自动归类（落盘前先预览确认）">AI 智能分组</button>
+          <button id="sg-auto-prefix-family" class="sg-btn" type="button">自动分组(前缀族)</button>
+          <button id="sg-auto-source" class="sg-btn" type="button">按来源分组</button>
+          <button id="sg-auto-rescan" class="sg-btn" type="button">按前缀收编</button>
+          <button id="sg-import-dsh" class="sg-btn sg-btn-ghost" type="button">从 DSH 同步</button>
+        </div>
+      </div>
+
+      <section id="sg-smart-preview" class="sg-smart-preview" hidden></section>
+
+      <div class="sg-manage-body">
+        <!-- 左列：Default（未归组） -->
+        <aside id="sg-default-dropzone" class="sg-default-pane">
+          <div class="sg-pane-head">
+            <div>
+              <div class="sg-pane-title">Default（未归组）</div>
+              <div id="sg-default-count" class="sg-muted">0 个 · 永远对模型可见</div>
+            </div>
+            <button id="sg-scan-btn" class="sg-btn sg-btn-sm sg-btn-ghost" type="button">扫描</button>
+          </div>
+          <input id="sg-default-search" class="sg-input sg-search" type="search" placeholder="搜索未归组 skill…" />
+          <div id="sg-default-list" class="sg-default-list"></div>
+        </aside>
+
+        <!-- 右列：组卡片列表 -->
+        <section id="sg-group-cards" class="sg-group-cards"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/ui.js"></script>
+</body>
+</html>
